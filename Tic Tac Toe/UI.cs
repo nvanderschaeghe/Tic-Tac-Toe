@@ -23,17 +23,6 @@ namespace Tic_Tac_Toe
             string result = Console.ReadLine();
             return result;
         }
-        /// <summary>
-        /// Ask user input and parse to integer
-        /// </summary>
-        /// <returns>returns integer value</returns>
-        public static int GetUserIntegerInput(string input1)
-        {
-            Console.WriteLine($"{input1}");
-            string userInputRaw = Console.ReadLine();
-            int userInputParsed = Logic.parse(userInputRaw);
-            return userInputParsed;
-        }
 
     }
 }

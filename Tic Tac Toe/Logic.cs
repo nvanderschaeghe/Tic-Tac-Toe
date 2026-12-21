@@ -13,22 +13,18 @@ namespace Tic_Tac_Toe
         /// </summary>
         /// <param name="rawNumber"></param>
         /// <returns>number converted to integer</returns>
-        public static int parse(string unParsedString)
+        public static int Parse(string unParsedString)
         {
-            int parsedNumber = 0;
-            Boolean parseResult = false;
-            while (parseResult == false)
-            {
-                parseResult = int.TryParse(unParsedString, out parsedNumber);
-                if (parseResult == false)
-                {
-                    UI.WriteConsole("Invalid input, Please try again");
-                    unParsedString = UI.Readline();
-                }
-
-            }
+            Boolean parseResult = int.TryParse(unParsedString, out int parsedNumber);
             return parsedNumber;
-
         }
+        public static Boolean ParseResult(string unParsedString)
+        {
+            Boolean parseResult = int.TryParse(unParsedString, out int parsedNumber);
+            return parseResult;
+        }
+
+
     }
 }
+
