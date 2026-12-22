@@ -15,7 +15,7 @@ namespace Tic_Tac_Toe
         /// <returns>number converted to integer</returns>
         public static int Parse(string unParsedString)
         {
-            Boolean parseResult = int.TryParse(unParsedString, out int parsedNumber);
+            Boolean parseResult = int.TryParse(unParsedString, out int parsedNumber);  
             return parsedNumber;
         }
         public static Boolean ParseResult(string unParsedString)

@@ -20,8 +20,8 @@ namespace Tic_Tac_Toe
         /// <returns>user input in string format</returns>
         public static string Readline()
         {
-            string result = Console.ReadLine();
-            return result;
+            string userInput = Console.ReadLine();
+            return userInput;
         }
 
     }
