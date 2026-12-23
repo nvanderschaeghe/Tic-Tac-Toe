@@ -9,10 +9,14 @@ namespace Tic_Tac_Toe
         {
             const int ARRAY_ROWS = 3;
             const int ARRAY_COLUMS = 3;
-            int[,] array2D = new int[ARRAY_ROWS, ARRAY_COLUMS];
             const int ROW_LOCATION_ZERO = 0;
+            const int COLUMN_LOCATION_ZERO = 0;
+            char[,] array2D = new char[ARRAY_ROWS, ARRAY_COLUMS];
+            const char CHAR_X = 'x';
             int rowLocation = ROW_LOCATION_ZERO;
-            //Ask userinput for row en column location
+            int columnLocation = COLUMN_LOCATION_ZERO;
+            UI.Intro();
+            //Ask userinput for row location
             Boolean parseResult = false;
             while (parseResult == false)
             {
@@ -28,16 +32,16 @@ namespace Tic_Tac_Toe
                     parseResult = true;
                 }
             }
-            //Ask userinput for row en column location
+            //Ask userinput for column location
             parseResult = false;
             while (parseResult == false)
             {
                 UI.WriteConsole("Select the column you want to play on");
                 string columnLocationRaw = UI.Readline();
-                int columnLocation = Logic.Parse(columnLocationRaw);
+                columnLocation = Logic.Parse(columnLocationRaw);
                 if (Logic.ParseResult(columnLocationRaw) == false)
                 {
-                    ;
+                    
                     UI.WriteConsole("Invalid input, please type another number");
                 }
                 if (Logic.ParseResult(columnLocationRaw) == true)
@@ -46,6 +50,9 @@ namespace Tic_Tac_Toe
                 }
 
             }
+            //Place character in array & print array
+            array2D[rowLocation, columnLocation] = CHAR_X;
+            UI.PrintBoard(array2D);
 
         }
     }
