@@ -23,7 +23,7 @@ namespace Tic_Tac_Toe
             Boolean parseResult = int.TryParse(unParsedString, out int parsedNumber);
             return parseResult;
         }
-        public static c
+
 
 
     }
