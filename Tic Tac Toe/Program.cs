@@ -11,31 +11,61 @@ namespace Tic_Tac_Toe
             const int ARRAY_COLUMS = 3;
             char[,] array2D = new char[ARRAY_ROWS, ARRAY_COLUMS];
             const char CHAR_X = 'x';
+            const char CHAR_O = 'o';
+            Boolean endGame = false;
 
             UI.Intro();
-            //Ask userinput for location
-            Boolean parseResult = false;
-            while (parseResult == false)
+            array2D = Logic.DefaultValuesInBoard(array2D);
+            
+            while (endGame == false)
             {
-                UI.WriteConsole("Select the location you want to play on");
-                string locationRaw = UI.Readline();
-                int location = Logic.Parse(locationRaw);
-                if (Logic.ParseResult(locationRaw) == false)
+                UI.PrintBoard(array2D);
+                Boolean parseResult = false;
+                int userChoice = 0;
+                while (parseResult == false)
                 {
-                    UI.WriteConsole("Invalid input, please try again");
+                    UI.WriteConsole("Player 1 - select the location you want to play on");
+                    string locationRaw = UI.Readline();
+                    userChoice = Logic.Parse(locationRaw);
+                    if (Logic.ParseResult(locationRaw) == false)
+                    {
+                        UI.WriteConsole("Invalid input, please try again");
+                    }
+                    else
+                    {
+                        parseResult = true;
+                    }
+
 
                 }
-                else
+                Logic.PlaceCharacterOnBoard(array2D, userChoice, CHAR_X);
+                UI.PrintBoard(array2D);
+                while (parseResult == false)
                 {
-                    parseResult = true;
+                    UI.WriteConsole("Player 2 - select the location you want to play on");
+                    string locationRaw = UI.Readline();
+                    userChoice = Logic.Parse(locationRaw);
+                    if (Logic.ParseResult(locationRaw) == false)
+                    {
+                        UI.WriteConsole("Invalid input, please try again");
+                    }
+                    else
+                    {
+                        parseResult = true;
+                    }
+
+
                 }
+                Logic.PlaceCharacterOnBoard(array2D, userChoice, CHAR_O);
+                UI.PrintBoard(array2D);
+
+
+
 
             }
 
 
-            ////Place character in array & print array
-            //array2D[rowLocation, columnLocation] = CHAR_X;
-            //UI.PrintBoard(array2D);
+
 
         }
     }

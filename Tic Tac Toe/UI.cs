@@ -27,6 +27,7 @@ namespace Tic_Tac_Toe
         public static void PrintBoard(char[,] arrayInput)
         {
             Console.Clear();
+
             Console.WriteLine($" {arrayInput[0, 0]} | {arrayInput[0, 1]} | {arrayInput[0, 2]} ");
             Console.WriteLine("---+---+---");
             Console.WriteLine($" {arrayInput[1, 0]} | {arrayInput[1, 1]} | {arrayInput[1, 2]} ");
