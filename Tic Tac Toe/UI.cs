@@ -8,7 +8,7 @@ namespace Tic_Tac_Toe
     public static class UI
     {
         /// <summary>
-        /// Write any string to console
+        /// Writes the provided string to the console.
         /// </summary>
         /// <param name="input1"></param>
         public static void WriteConsole(string input1)
@@ -16,16 +16,16 @@ namespace Tic_Tac_Toe
             Console.WriteLine(input1);
         }
         /// <summary>
-        /// Get user input in string format
+        /// Reads a line of user input from the console.
         /// </summary>
-        /// <returns>user input in string format</returns>
+        /// <returns>The string entered by the user.</returns>
         public static string Readline()
         {
             string userInput = Console.ReadLine();
             return userInput;
         }
         /// <summary>
-        /// Print player board
+        /// Clears the console and displays the current state of the Tic Tac Toe board.
         /// </summary>
         /// <param name="arrayInput"></param>
         public static void PrintBoard(char[,] arrayInput)
@@ -39,7 +39,9 @@ namespace Tic_Tac_Toe
             Console.WriteLine($" {arrayInput[2, 0]} | {arrayInput[2, 1]} | {arrayInput[2, 2]} ");
         }
         /// <summary>
-        /// Print introduction + explain how to game works.
+        /// Displays the Tic Tac Toe introduction
+        /// a brief explanation of the game rules and instructions for the players.
+        /// Waits for user input before proceeding and clears the console between screens.
         /// </summary>
         public static void Intro()
         {

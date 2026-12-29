@@ -9,25 +9,31 @@ namespace Tic_Tac_Toe
     public class Logic
     {
         /// <summary>
-        /// Try Parse string to integer
+        /// Attempts to convert a string into an integer using int.TryParse.
         /// </summary>
         /// <param name="rawNumber"></param>
-        /// <returns>number converted to integer</returns>
+        /// <returns>The converted integer</returns>
         public static int Parse(string unParsedString)
         {
             Boolean parseResult = int.TryParse(unParsedString, out int parsedNumber);
             return parsedNumber;
         }
+        /// <summary>
+        /// Attempts to convert a string into an integer using int.TryParse.
+        /// </summary>
+        /// <param name="rawNumber"></param>
+        /// <returns>True if the string can be converted into an integer; otherwise, false.</returns>
         public static Boolean ParseResult(string unParsedString)
         {
             Boolean parseResult = int.TryParse(unParsedString, out int parsedNumber);
             return parseResult;
         }
         /// <summary>
-        /// Places default values in board
+        /// Initializes the Tic Tac Toe board by assigning a default numerical value
+        /// (1-9) to each position in the 2D array.
         /// </summary>
         /// <param name="array2D"></param>
-        /// <returns>Default board</returns>
+        /// <returns>The initialized 2D character array with positions numbered from 1 to 9</returns>
         public static char[,] DefaultValuesInBoard(char[,] array2D)
         {
             array2D[0, 0] = '1';
@@ -40,15 +46,15 @@ namespace Tic_Tac_Toe
             array2D[2, 1] = '8';
             array2D[2, 2] = '9';
             return array2D;
-
         }
         /// <summary>
-        /// Places character in multidimensional Array
+        /// Places the current player's character (X or O) on the Tic Tac Toe board
+        /// based on the position selected by the user.
         /// </summary>
         /// <param name="array2D"></param>
         /// <param name="userInput"></param>
         /// <param name="playerCharacterXOrO"></param>
-        /// <returns>Updated multidimensional Array</returns>
+        /// <returns>The updated array representing the Tic Tac Toe board.</returns>
         public static char[,] PlaceCharacterOnBoard(char[,] array2D, int userInput, char playerCharacterXOrO)
         {
             int row = (userInput - 1) / 3;
@@ -57,11 +63,11 @@ namespace Tic_Tac_Toe
             return array2D;
         }
         /// <summary>
-        /// Determins the Character to place on board
+        /// Determines which character (X or O) belongs to the current player.
         /// </summary>
         /// <param name="currentPlayer"></param>
-        /// <returns>CHAR to place on board, X or O</returns>
-        public static char DetermineCharacter(int currentPlayer)
+        /// <returns>The character 'x' if the current player is player 1,or 'o' if the current player is player 2.</returns>
+        public static char GetPlayerCharacter(int currentPlayer)
         {
             const char CHARACTER_NOT_DETERMINED = '0';
             char returnCharacter = CHARACTER_NOT_DETERMINED;
@@ -82,11 +88,11 @@ namespace Tic_Tac_Toe
 
         }
         /// <summary>
-        /// changes the players' roles
+        /// Switches the current player between player 1 and player 2
         /// </summary>
         /// <param name="currentPlayer"></param>
-        /// <returns>new player</returns>
-        public static int SwitchPlayers(int currentPlayer)
+        /// <returns>The next player (2 if the current player is 1, or 1 if the current player is 2).</returns>
+        public static int GetNextPlayer(int currentPlayer)
         {
             const int NEW_PLAYER_NOT_DETERMINED = 0;
             int newPlayer = NEW_PLAYER_NOT_DETERMINED;
@@ -102,6 +108,11 @@ namespace Tic_Tac_Toe
             }
             return newPlayer;
         }
+        /// <summary>
+        /// Checks whether a player has won by having three identical characters in any horizontal row of the 2D array.
+        /// </summary>
+        /// <param name="array2D"></param>
+        /// <returns>True if three identical characters are found horizontally; otherwise, false.</returns>
         public static bool CheckHorizontals(char[,] array2D)
         {
 
@@ -143,6 +154,11 @@ namespace Tic_Tac_Toe
             }
             return playerWon;
         }
+        /// <summary>
+        /// Checks whether a player has won by having three identical characters in any vertical column of the 2D array.
+        /// </summary>
+        /// <param name="array2D"></param>
+        /// <returns>True if three identical characters are found vertically; otherwise, false.</returns>
         public static bool CheckVerticals(char[,] array2D)
         {
 
@@ -179,6 +195,39 @@ namespace Tic_Tac_Toe
                     playerWon = false;
                     columnIndex++;
                     rowIndex = ROW_ZERO;
+                }
+
+            }
+            return playerWon;
+        }
+        /// <summary>
+        /// Checks whether a player has won by having three identical characters in any diagonal of the 2D array.
+        /// </summary>
+        /// <param name="array2D"></param>
+        /// <returns>True if three identical characters are found diagonally; otherwise, false.</returns>
+        public static bool CheckDiagonals(char[,] array2D)
+        {
+
+            const int ROW_ZERO = 0;
+            const int COLUMN_ZERO = 0;
+            const int ARRAY_ROWS = 3;
+            const int ARRAY_COLUMN = 3;
+            int rowIndex = ROW_ZERO;
+            int columnIndex = COLUMN_ZERO;
+            Boolean playerWon = false;
+            while (rowIndex < ARRAY_ROWS)
+            {
+                if (array2D[ROW_ZERO, COLUMN_ZERO] == array2D[rowIndex, columnIndex])
+                {
+                    playerWon = true;
+                    rowIndex++;
+                    columnIndex++;
+                }
+
+                else
+                {
+                    playerWon = false;
+                    break;
                 }
 
             }
