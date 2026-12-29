@@ -102,7 +102,7 @@ namespace Tic_Tac_Toe
             }
             return newPlayer;
         }
-        public static bool checkDiagonals(char[,] array2D)
+        public static bool CheckHorizontals(char[,] array2D)
         {
 
             const int ROW_ZERO = 0;
@@ -111,16 +111,16 @@ namespace Tic_Tac_Toe
             const int ARRAY_COLUMN = 3;
             int rowIndex = ROW_ZERO;
             int columnIndex = COLUMN_ZERO;
-            Boolean playerWonDiagonals = false;
+            Boolean playerWon = false;
             while (rowIndex < ARRAY_ROWS)
             {
                 if (array2D[rowIndex, COLUMN_ZERO] == array2D[rowIndex, columnIndex])
                 {
-                    playerWonDiagonals = true;
+                    playerWon = true;
                     columnIndex++;
                     if (columnIndex == ARRAY_COLUMN)
                     {
-                        if (playerWonDiagonals == true)
+                        if (playerWon == true)
                         {
                             break;
                         }
@@ -135,13 +135,54 @@ namespace Tic_Tac_Toe
                 }
                 else
                 {
-                    playerWonDiagonals = false;
+                    playerWon = false;
                     rowIndex++;
                     columnIndex = COLUMN_ZERO;
                 }
 
             }
-            return playerWonDiagonals;
+            return playerWon;
+        }
+        public static bool CheckVerticals(char[,] array2D)
+        {
+
+            const int ROW_ZERO = 0;
+            const int COLUMN_ZERO = 0;
+            const int ARRAY_ROWS = 3;
+            const int ARRAY_COLUMN = 3;
+            int rowIndex = ROW_ZERO;
+            int columnIndex = COLUMN_ZERO;
+            Boolean playerWon = false;
+            while (columnIndex < ARRAY_COLUMN)
+            {
+                if (array2D[ROW_ZERO, columnIndex] == array2D[rowIndex, columnIndex])
+                {
+                    playerWon = true;
+                    rowIndex++;
+                    if (rowIndex == ARRAY_ROWS)
+                    {
+                        if (playerWon == true)
+                        {
+                            break;
+                        }
+                        else
+                        {
+                            columnIndex++;
+                            rowIndex = ROW_ZERO;
+                        }
+
+                    }
+
+                }
+                else
+                {
+                    playerWon = false;
+                    columnIndex++;
+                    rowIndex = ROW_ZERO;
+                }
+
+            }
+            return playerWon;
         }
 
 

@@ -41,8 +41,7 @@ namespace Tic_Tac_Toe
                 }
                 Logic.PlaceCharacterOnBoard(array2D, userChoice, characterToPlaceInBoard);
                 UI.PrintBoard(array2D);
-                Boolean playerWonTheGame = Logic.checkDiagonals(array2D);
-                if(playerWonTheGame == true)
+                if(Logic.CheckHorizontals(array2D) == true || Logic.CheckVerticals(array2D) == true )
                 {
                     UI.WriteConsole($"Player {currentplayer} won the game");
                     endGame = true;
