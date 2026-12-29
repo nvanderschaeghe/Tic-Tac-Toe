@@ -63,7 +63,8 @@ namespace Tic_Tac_Toe
         /// <returns>CHAR to place on board, X or O</returns>
         public static char DetermineCharacter(int currentPlayer)
         {
-            char returnCharacter = '0';
+            const char CHARACTER_NOT_DETERMINED = '0';
+            char returnCharacter = CHARACTER_NOT_DETERMINED;
             const char CHAR_X = 'x';
             const char CHAR_O = 'o';
             const int player1 = 1;
@@ -87,8 +88,8 @@ namespace Tic_Tac_Toe
         /// <returns>new player</returns>
         public static int SwitchPlayers(int currentPlayer)
         {
-            const int newPlayerNotDetermined = 0;
-            int newPlayer = newPlayerNotDetermined;
+            const int NEW_PLAYER_NOT_DETERMINED = 0;
+            int newPlayer = NEW_PLAYER_NOT_DETERMINED;
             const int player1 = 1;
             const int player2 = 2;
             if (currentPlayer == player1)
@@ -101,6 +102,48 @@ namespace Tic_Tac_Toe
             }
             return newPlayer;
         }
+        public static bool checkDiagonals(char[,] array2D)
+        {
+
+            const int ROW_ZERO = 0;
+            const int COLUMN_ZERO = 0;
+            const int ARRAY_ROWS = 3;
+            const int ARRAY_COLUMN = 3;
+            int rowIndex = ROW_ZERO;
+            int columnIndex = COLUMN_ZERO;
+            Boolean playerWonDiagonals = false;
+            while (rowIndex < ARRAY_ROWS)
+            {
+                if (array2D[rowIndex, COLUMN_ZERO] == array2D[rowIndex, columnIndex])
+                {
+                    playerWonDiagonals = true;
+                    columnIndex++;
+                    if (columnIndex == ARRAY_COLUMN)
+                    {
+                        if (playerWonDiagonals == true)
+                        {
+                            break;
+                        }
+                        else
+                        {
+                            rowIndex++;
+                            columnIndex = COLUMN_ZERO;
+                        }
+
+                    }
+
+                }
+                else
+                {
+                    playerWonDiagonals = false;
+                    rowIndex++;
+                    columnIndex = COLUMN_ZERO;
+                }
+
+            }
+            return playerWonDiagonals;
+        }
+
 
 
     }

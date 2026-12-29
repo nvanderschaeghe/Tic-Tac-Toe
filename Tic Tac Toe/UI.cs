@@ -24,6 +24,10 @@ namespace Tic_Tac_Toe
             string userInput = Console.ReadLine();
             return userInput;
         }
+        /// <summary>
+        /// Print player board
+        /// </summary>
+        /// <param name="arrayInput"></param>
         public static void PrintBoard(char[,] arrayInput)
         {
             Console.Clear();
@@ -34,6 +38,9 @@ namespace Tic_Tac_Toe
             Console.WriteLine("---+---+---");
             Console.WriteLine($" {arrayInput[2, 0]} | {arrayInput[2, 1]} | {arrayInput[2, 2]} ");
         }
+        /// <summary>
+        /// Print introduction + explain how to game works.
+        /// </summary>
         public static void Intro()
         {
             Console.WriteLine("######## ####  ######     ########    ###     ######     ########  #######  ########");
