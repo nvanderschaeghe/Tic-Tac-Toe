@@ -70,11 +70,11 @@ namespace Tic_Tac_Toe
         public static char GetPlayerCharacter(int currentPlayer)
         {
             const char CHARACTER_NOT_DETERMINED = '0';
-            char returnCharacter = CHARACTER_NOT_DETERMINED;
             const char CHAR_X = 'x';
             const char CHAR_O = 'o';
             const int PLAYER_1 = 1;
             const int PLAYER_2 = 2;
+            char returnCharacter = CHARACTER_NOT_DETERMINED;
             if (currentPlayer == PLAYER_1)
             {
                 returnCharacter = CHAR_X;
@@ -95,9 +95,10 @@ namespace Tic_Tac_Toe
         public static int GetNextPlayer(int currentPlayer)
         {
             const int NEW_PLAYER_NOT_DETERMINED = 0;
-            int newPlayer = NEW_PLAYER_NOT_DETERMINED;
             const int PLAYER_1 = 1;
             const int PLAYER_2 = 2;
+            int newPlayer = NEW_PLAYER_NOT_DETERMINED;
+
             if (currentPlayer == PLAYER_1)
             {
                 newPlayer = PLAYER_2;
