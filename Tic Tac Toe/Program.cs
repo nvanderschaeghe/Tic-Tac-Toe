@@ -10,13 +10,11 @@ namespace Tic_Tac_Toe
             const int ARRAY_ROWS = 3;
             const int ARRAY_COLUMS = 3;
             char[,] array2D = new char[ARRAY_ROWS, ARRAY_COLUMS];
-            const int player1 = 1;
+            const int PLAYER_1 = 1;
             Boolean endGame = false;
-            int currentplayer = player1;
-
+            int currentplayer = PLAYER_1;
             UI.Intro();
             array2D = Logic.DefaultValuesInBoard(array2D);
-            
             while (endGame == false)
             {
                 char characterToPlaceInBoard = Logic.GetPlayerCharacter(currentplayer);
@@ -36,22 +34,16 @@ namespace Tic_Tac_Toe
                     {
                         parseResult = true;
                     }
-
-
                 }
                 Logic.PlaceCharacterOnBoard(array2D, userChoice, characterToPlaceInBoard);
                 UI.PrintBoard(array2D);
-                if(Logic.CheckHorizontals(array2D) == true || Logic.CheckVerticals(array2D) == true || Logic.CheckDiagonals(array2D) == true )
+                if (Logic.CheckHorizontals(array2D) == true || Logic.CheckVerticals(array2D) == true || Logic.CheckDiagonals(array2D) == true)
                 {
                     UI.WriteConsole($"Player {currentplayer} won the game");
                     endGame = true;
                 }
-
                 currentplayer = Logic.GetNextPlayer(currentplayer);
-
-
             }
-
         }
     }
 }
