@@ -73,14 +73,14 @@ namespace Tic_Tac_Toe
             char returnCharacter = CHARACTER_NOT_DETERMINED;
             const char CHAR_X = 'x';
             const char CHAR_O = 'o';
-            const int player1 = 1;
-            const int player2 = 2;
-            if (currentPlayer == player1)
+            const int PLAYER_1 = 1;
+            const int PLAYER_2 = 2;
+            if (currentPlayer == PLAYER_1)
             {
                 returnCharacter = CHAR_X;
 
             }
-            if (currentPlayer == player2)
+            if (currentPlayer == PLAYER_2)
             {
                 returnCharacter = CHAR_O;
             }
@@ -96,15 +96,15 @@ namespace Tic_Tac_Toe
         {
             const int NEW_PLAYER_NOT_DETERMINED = 0;
             int newPlayer = NEW_PLAYER_NOT_DETERMINED;
-            const int player1 = 1;
-            const int player2 = 2;
-            if (currentPlayer == player1)
+            const int PLAYER_1 = 1;
+            const int PLAYER_2 = 2;
+            if (currentPlayer == PLAYER_1)
             {
-                newPlayer = player2;
+                newPlayer = PLAYER_2;
             }
-            if (currentPlayer == player2)
+            if (currentPlayer == PLAYER_2)
             {
-                newPlayer = player1;
+                newPlayer = PLAYER_1;
             }
             return newPlayer;
         }
@@ -211,7 +211,6 @@ namespace Tic_Tac_Toe
             const int ROW_ZERO = 0;
             const int COLUMN_ZERO = 0;
             const int ARRAY_ROWS = 3;
-            const int ARRAY_COLUMN = 3;
             int rowIndex = ROW_ZERO;
             int columnIndex = COLUMN_ZERO;
             Boolean playerWon = false;
